@@ -1,0 +1,37 @@
+dataset:
+  name: widowx_hand
+  robot_eval: true
+  robot_embodiment: widowx_hand
+  parallel_jaw: true                       # IMPORTANT: Set to true if using parallel jaw gripper (franka_hand or widowx_hand)! 
+
+filters:
+  img_type: raw
+  allow_heterogenous_surfaces: false
+  contact_duration_threshold: 100
+
+materials:
+  - aluminium
+  - brass
+  - cardboard
+  - fabric
+  - foam
+  - glass
+  - hard_plastic
+  - paper
+  - porcelain
+  - rubber
+  - soft_plastic
+  - steel
+  - vegetable_matter
+  - wood
+
+features:
+  - Force
+  - Active thermal
+  - Passive thermal
+  - Active thermal diff
+  - Passive thermal diff
+  - Contact microphone
+  - Force diff
+  - Proprioception
+  - Impedance

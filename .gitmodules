@@ -1,0 +1,6 @@
+[submodule "peripherals/pico/thermostation"]
+	path = peripherals/pico/thermostation
+	url = git@github.com:empriselab/thermostation.git
+[submodule "tsai"]
+	path = tsai
+	url = git@github.com:empriselab/tsai.git

@@ -1,0 +1,20 @@
+robot_embodiment: "franka_hand"
+experiment_name: "visuohaptic_experiment"
+lr: 1e-5
+wd: 0.0
+nf: 256
+bs: 64
+epochs: 50
+lambda_kl : 0.1
+threshold_unknown: 0.45
+threshold_uncertain: 0.25
+unseen_objects: False
+robot_eval: True
+finetune: 0
+seed: 1
+
+hydra:
+  job:
+    num: ${env:SLURM_ARRAY_TASK_ID,0}
+  run:
+    dir: "outputs/${experiment_name}_${hydra.job.num}_${now:%Y-%m-%d_%H-%M-%S}"

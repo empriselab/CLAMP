@@ -1,0 +1,51 @@
+dataset:
+  name: CLAMP_dataset           # used for <name>_base.npz and <name>_filtered.npz files
+  robot_eval: false
+  parallel_jaw: false
+
+filters:
+  
+  # device_folder_allowlist:        (if not specified, all devices are included, which is the default setting)
+  #   device_1: "*"
+  #   device_2:
+  #     - "0117-0117"
+  #     - "0201-0201"
+
+  objects: "*"
+  trials:
+    - trial_1.txt
+    - trial_2.txt
+    - trial_3.txt
+    - trial_4.txt
+    - trial_5.txt
+
+  img_type: raw                      # raw, segmented, or cropped
+  allow_heterogenous_surfaces: false
+  contact_duration_threshold: 100
+
+materials:                           # dry_wall and granite excluded. See publication for details.
+  - aluminium
+  - brass
+  - cardboard
+  - fabric
+  - foam
+  - glass
+  - hard_plastic
+  - paper
+  - porcelain
+  - rubber
+  - soft_plastic
+  - steel
+  - vegetable_matter
+  - wood
+
+features:
+  - Force
+  - Active thermal
+  - Passive thermal
+  - Active thermal diff
+  - Passive thermal diff
+  - Contact microphone
+  - Force diff
+  - Proprioception
+  - Impedance

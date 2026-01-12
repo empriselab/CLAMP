@@ -1,0 +1,12 @@
+*checkpoints/
+*pycache__/
+data/*
+slurm/*
+wandb/*
+weights/*
+outputs/*
+
+*.npz
+*.pkl
+*.pth
+*.txt

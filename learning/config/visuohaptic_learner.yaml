@@ -1,0 +1,20 @@
+dataset_name: "CLAMP_dataset_filtered.npz"
+experiment_name: "Visuohaptic learner"
+lr: 1e-5
+wd: 0.0
+nf: 256
+bs: 64
+epochs: 120
+lambda_kl: 0.1          # lambda_kl : 0.75
+threshold_unknown: 0.4
+threshold_uncertain: 0.2
+unseen_objects: False
+robot_eval: False
+finetune: 0
+seed: 18
+
+hydra:
+  job:
+    num: ${env:SLURM_ARRAY_TASK_ID,0}
+  run:
+    dir: "outputs/${experiment_name}_${hydra.job.num}_${now:%Y-%m-%d_%H-%M-%S}"

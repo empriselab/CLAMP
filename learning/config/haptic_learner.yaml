@@ -1,0 +1,18 @@
+dataset_name: "CLAMP_dataset_filtered.npz"
+experiment_name: "haptic_learner"    
+lr: 1e-5
+wd: 0.0
+nf: 256
+bs: 64
+epochs: 100
+threshold_unknown: 0.5
+threshold_uncertain: 0.2
+unseen_objects: False
+seed: 18
+
+hydra:
+  job:
+    num: ${env:SLURM_ARRAY_TASK_ID,0}
+  run:
+    dir: "outputs/${experiment_name}_${hydra.job.num}_${now:%Y-%m-%d_%H-%M-%S}"
+
