@@ -1,0 +1,23 @@
+dataset_name: "CLAMP_dataset_filtered.npz"
+experiment_name: "Transformer-Haptic-Encoder"
+
+lr: 1e-4
+wd: 0.01
+bs: 64
+epochs: 100
+
+d_model: 256
+nhead: 8
+num_transformer_layers: 4
+dropout: 0.1
+
+threshold_unknown: 0.5
+threshold_uncertain: 0.2
+unseen_objects: false
+seed: 18
+
+hydra:
+  job:
+    num: ${env:SLURM_ARRAY_TASK_ID,0}
+  run:
+    dir: "outputs/${experiment_name}_${hydra.job.num}_${now:%Y-%m-%d_%H-%M-%S}"

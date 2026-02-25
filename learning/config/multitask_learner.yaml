@@ -1,0 +1,28 @@
+dataset_name: "CLAMP_dataset_filtered.npz"
+experiment_name: "MultiTask-Transformer-VisuoHaptic"
+
+lr: 1e-4
+wd: 0.01
+bs: 64
+epochs: 100
+
+d_model: 256
+nhead: 8
+num_transformer_layers: 4
+fusion_hidden_dim: 128
+
+lambda_kl: 0.1
+use_uncertainty_weighting: true
+use_transformer_encoder: true
+
+threshold_unknown: 0.4
+threshold_uncertain: 0.2
+unseen_objects: false
+seed: 18
+warmup_epochs: 5
+
+hydra:
+  job:
+    num: ${env:SLURM_ARRAY_TASK_ID,0}
+  run:
+    dir: "outputs/${experiment_name}_${hydra.job.num}_${now:%Y-%m-%d_%H-%M-%S}"
